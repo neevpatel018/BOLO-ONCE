@@ -1,158 +1,189 @@
-# Bolo-Once — Gujarati-first ASHA Visit Assistant
+Bolo-Once — Gujarati-First ASHA Visit Assistant
+Bolo-Once is a local-first demonstration prototype designed to explore a simpler way for ASHA workers to document newborn home visits. It brings household selection, visit planning, Gujarati voice capture, editable field suggestions, draft saving, and follow-up tracking into one workspace.
+Prototype only: Bolo-Once is not an official government application and is not affiliated with or integrated with Shaishav, JANANI, TeCHO+, ABHA, or any government database. It does not diagnose, triage, recommend treatment, or transmit referrals. Use fictional demonstration data only.
 
-Bolo-Once is a **local-first demonstration prototype** that explores a simpler workflow for ASHA newborn home-visit documentation: plan the visit, capture a Gujarati narration, review the transcript and fields, save or resume a draft, and track the next follow-up.
+Speech recognition is not perfect: Gujarati speech-to-text can mishear accents, names, numbers, units, negation, and clinical terms. It is speech-to-text, not guaranteed translation or clinical interpretation. Always review the transcript and every suggested field against the worker's observation and the applicable approved form before saving.
 
-> **Prototype boundary:** This is not an official government application. It does not integrate with Shaishav, JANANI, TeCHO+, ABHA or any government database. It does not diagnose, triage, prescribe treatment, or transmit referrals. Do not use real beneficiary or patient information.
+Project at a glance
+	
+Project	Bolo-Once
+Release represented here	0.6.1 — Gujarati-first worker interface
+Primary users	ASHA workers and demo reviewers
+Initial workflow	Newborn home-visit documentation
+Interface language	Gujarati-first
+Deployment	Local Docker Compose prototype
+Backend	Python, FastAPI, SQLite
+Frontend	HTML, CSS, JavaScript
+Speech recognition	Shruti Gujarati running locally in the browser with WebAssembly
+License	MIT for this project; see third-party notices for component/model terms
 
-> **Speech accuracy:** Gujarati speech-to-text is not perfect translation. It can mishear accents, names, numbers, units, negation and clinical terms. Always edit the transcript and verify every field against the source notes and approved form. No clinical-grade accuracy claim is made.
 
-## Version 0.6.1 — Gujarati-first worker interface
+Why Bolo-Once?
+A home visit involves more than speaking with a family. The worker may need to identify the household, remember which follow-up is due, record observations and measurements, complete structured fields, and ensure the record is reviewed. Bolo-Once explores whether a Gujarati-first voice-led workflow can make the documentation part easier while keeping the worker responsible for checking and confirming the record.
 
-- Worker-facing labels, prompts, options, status messages, printable reports and navigation are localized into Gujarati. Brand names, standard units and record identifiers remain unchanged.
-- Ten fictional Gujarati household profiles are seeded for demonstration.
-- The visit form, measurement fields, danger-sign options, counselling choices, review prompts and helper text are displayed in Gujarati.
-- The visit day is required and can be selected from the six configured schedule options.
-- The Gujarati form labels and visible worker workflow are rendered directly in Gujarati; dynamic workspace text is also localized. The refreshed locale assets are included in a new service-worker cache shell.
+The exact time saved and fit with local ASHA workflows have not yet been established. These need to be validated with ASHA workers and supervisors before any real-world pilot.
+What is included
+Before the visit
+- Today's workboard — overview of demo households, visits due, overdue follow-ups, and saved drafts.
+- Household directory — create, select, and reuse household profiles.
+- Demo profiles — ten fictional Gujarati household/child profiles for practice and demonstrations.
+- Household history — view confirmed demo records linked to the selected household and print an individual report.
+- Visit-day selection — choose the visit day from the configured schedule: Day 3, 7, 14, 21, 28, or 42.
+- Follow-up planner — view illustrative due, overdue, upcoming, and completed follow-ups; mark or reschedule demo visits.
+During the visit
+- Gujarati voice capture — record a narration and run on-device speech-to-text in a browser worker.
+- Guided prompts — move through short prompts to help structure the narration.
+- Editable transcript — inspect and correct what the speech model heard.
+- Field suggestions — a deterministic Gujarati phrase/number parser can suggest selected values such as age, temperature, weight, child availability, and a matching caregiver alias.
+- Household matching — spoken caregiver references may be matched against a saved alias. An unmatched name must be resolved by the worker; the app should not silently assign a visit to a different household.
+- Gujarati glossary — search plain-language terms used in newborn documentation and counselling.
+- Practice mode — rehearse with fictional sample narration without entering real household information.
+After the visit
+- Structured review — inspect and manually correct suggested fields before saving.
+- Save and resume drafts — keep an unfinished demo visit and return to it later.
+- Worker confirmation — a visit record requires explicit worker confirmation before it is saved.
+- Offline-oriented workflow — browser drafts and workspace data are stored locally; queued visit records can retry synchronization with the local FastAPI service when it is reachable.
+- Printable report — create a print-friendly copy of a confirmed demo record.
+- Supervisor review demo — attach mock review status and notes to a record. This is not a real authenticated supervisor approval.
+How the voice workflow works
+1. Select the household in the visit form.
+2. Select the visit date and the applicable visit day.
+3. Enable Gujarati voice. On first use, the browser downloads the speech model and WebAssembly runtime assets.
+4. Allow microphone access and record a short Gujarati narration.
+5. Stop recording and inspect the transcript.
+6. Correct names, ages, measurements, negations, and other words that may have been misheard.
+7. Review each suggested structured field. Confirm the household and visit day.
+8. Manually assess danger-sign fields according to the approved form; these are not automatically selected from speech.
+9. Confirm and save the record.
+Example narration for practice only
+આજે બાળક હાજર હતું. માતાએ જણાવ્યું કે બાળકને માતાનું દૂધ પીવડાવે છે.
+બાળકનું વજન ૨૭૦૦ ગ્રામ નોંધ્યું. હાથ ધોવા અને સ્તનપાન અંગે સમજાવ્યું.
+This example is fictional. A model-generated transcript or field suggestion is never proof that the information is correct.
+Quick start with Docker Compose
+Requirements
+- Windows, macOS, or Linux
+- Docker Desktop or Docker Engine
+- Docker Compose (included with current Docker Desktop)
+- Chrome or Edge recommended for browser microphone and WebAssembly support
+- Internet connection for the first Gujarati speech-model/runtime download
+Run locally
+Clone the repository and enter the project directory:
+git clone https://github.com/neevpatel018/BOLO-ONCE.git
+cd BOLO-ONCE
+Build and start the app:
+docker compose up --build
+Open the application:
 
-## What's included in Version 0.6.1
+http://localhost:8000
 
-### Before the visit
-- **Today's workboard:** counts of synthetic household profiles, visits due today, overdue follow-ups and saved drafts.
-- **Household directory:** create, select and reuse fictional household profiles so demonstration data need not be re-entered each time. A household picker is visible directly in the visit form; caregiver names can include a Gujarati alias for matching a spoken household reference.
-- **Household history:** inspect confirmed demo records associated with the selected household and print individual reports.
-- **Visit schedule:** illustrative newborn follow-up dates for days 3, 7, 14, 21, 28 and 42, with due-today, overdue, upcoming and completed states. The worker can mark a visit complete or reschedule it. Confirm the current applicable schedule with official local guidance.
-
-### During the visit
-- **Gujarati on-device voice capture:** Shruti Gujarati runs in a browser worker with the Cactus/needle WebAssembly engine. The first use downloads the runtime/model; cached assets may work offline later.
-- **Guided conversation prompts:** step through short Gujarati prompts and use browser speech output when a Gujarati voice is installed.
-- **Editable transcript and field review:** a deterministic Gujarati phrase/number parser suggests common values including spoken ages, temperatures, gram/kilogram weights and a child-present answer. It shows what it interpreted, flags age/form mismatches, and leaves all values subject to worker verification. Unmatched spoken household references require explicit selection before saving.
-- **Gujarati glossary:** searchable plain-language terms for common newborn documentation and counselling vocabulary.
-- **Practice mode:** loads a fictional narration to rehearse the workflow without a real household.
-
-### After the visit
-- **Save and resume drafts:** preserve an unfinished visit locally and restore it later.
-- **Worker confirmation:** the original visit workflow requires manual review and explicit confirmation before a visit record can be saved.
-- **Offline-oriented storage:** local drafts and workspace collections stay in browser storage and can be synchronized to the local FastAPI container when connectivity returns. Visit records have a local outbox retry path.
-- **Printable report:** produce a print-friendly copy of a confirmed synthetic demo record.
-- **Demo supervisor review:** attach a review status and note to a confirmed record. This is a mock workflow only; there is no login, identity verification, or role-based access control.
-
-## Start with Docker Compose
-
-Requirements: Docker Desktop / Docker Engine with Docker Compose.
-
-```powershell
-cd bolo-once
-docker compose up --build --force-recreate
-```
-
-Open <http://localhost:8000> in Chrome or Edge. Keep the terminal running while using the app.
-
-There is no `package.json`: the frontend is static HTML/CSS/JavaScript and the backend is Python FastAPI. Do **not** run `npm install` or `npm start`.
-
-Stop with `Ctrl+C`, or from another terminal:
-
-```powershell
+Keep the terminal running while using the app. The frontend is static HTML/CSS/JavaScript served by FastAPI; there is no package.json. Do not run npm install or npm start for this project.
+Stop the app
+Press Ctrl+C in the terminal, then run:
 docker compose down
-```
-
-The Docker named volume `bolo_data` stores local API demo data. To remove it as well:
-
-```powershell
+Docker Compose stores local API demo records in the named volume bolo_data. To remove that volume and its contents as well:
 docker compose down -v
-```
+Removing the volume permanently deletes the local demo-server records stored in it.
 
-## Gujarati speech setup
+Gujarati speech setup and troubleshooting
+1. Open http://localhost:8000 in Chrome or Edge.
+2. Choose Enable Gujarati voice.
+3. On first use, allow the browser to download the Gujarati model and WebAssembly runtime. Wait until the application reports that the voice engine is ready.
+4. Allow microphone access when prompted by the browser.
+5. Record a short 5–10 second Gujarati sample and stop the recording.
+6. Review and edit the transcript and every suggested field before saving.
+The model is cached by the browser where storage is available. Later use may work offline after the required assets have been cached. Browser storage can be cleared by the user or browser, in which case the model may need to be downloaded again.
 
-1. Open `http://localhost:8000` in Chrome / Edge.
-2. Click **Enable Gujarati voice**.
-3. On first use, internet access is required to download the pinned Gujarati model and WebAssembly runtime assets. Wait for **Ready · on device**.
-4. Allow microphone access, record a short 5–10 second Gujarati sample, then stop.
-5. Edit the transcript. Check names, dates, numbers, negation and units carefully.
-6. Review every structured field manually. Danger-sign controls are never selected from speech-recognition output.
-7. Confirm before saving.
+If a previous interface version remains visible after an update:
+- Rebuild the container with docker compose up --build --force-recreate.
+- Hard-refresh the page with Ctrl+Shift+R.
+- If needed, clear site data for localhost. This may also clear the cached speech model and require another download.
+A successful Docker build does not prove microphone access or recognition quality on a particular computer. Test the microphone and Gujarati recognition on the target device before recording a demo.
+Configuration
+The app starts without API keys or a .env file. .env.example documents the optional database path used by the container.
+Variable	Purpose	Default in Docker Compose
+BOLO_DB_PATH	SQLite database file for local API demo records	/app/data/bolo_once.sqlite3
 
-If the old shell remains visible after rebuilding, use `Ctrl+Shift+R`. If necessary, clear site data for `localhost`; doing so may remove the browser's cached model and require a fresh download.
 
-## Local checks
+Do not put credentials, personal data, real beneficiary information, or production secrets in .env.example or the public repository.
+API overview
+The local FastAPI service exposes the following routes:
+Health and visit records
+Method	Route	Purpose
+GET	/api/health	App health and prototype version
+GET	/api/visits?limit=20	List recent demo visit records
+POST	/api/visits	Save a worker-confirmed demo visit
+GET	/api/visits/{visit_id}	Retrieve one saved visit
 
-From the `bolo-once` folder:
 
-```bash
+Workspace collections
+Method	Route	Purpose
+GET	/api/workspace/households	List household demo profiles
+POST	/api/workspace/households	Create/update a household profile
+DELETE	/api/workspace/households/{id}	Delete a household profile
+GET	/api/workspace/followups	List demo follow-ups
+POST	/api/workspace/followups	Create/update a follow-up
+DELETE	/api/workspace/followups/{id}	Delete a follow-up
+GET	/api/workspace/drafts	List saved drafts
+POST	/api/workspace/drafts	Create/update a draft
+DELETE	/api/workspace/drafts/{id}	Delete a draft
+GET	/api/workspace/reviews	List mock supervisor reviews
+POST	/api/workspace/reviews	Create/update a mock review
+DELETE	/api/workspace/reviews/{id}	Delete a mock review
+
+
+The workspace API is unauthenticated and intended only for a closed local demonstration. Do not expose it directly to the public internet or use it for real beneficiary records.
+Development and tests
+Backend
+Python 3.12 is used in the Docker image. To run the backend tests locally:
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
+Frontend and speech-worker checks
+The frontend uses plain JavaScript and does not require a Node build step. If Node.js is installed, run:
 node --check static/extractor.js
 node --check static/app.js
 node --check static/features.js
 node --check static/gujarati-ui.js
-node tests/test_extractor.js
 node --check static/asr-worker.js
 node --check static/service-worker.js
+node tests/test_extractor.js
 node tests/test_speech_worker_harness.js
 node tests/test_gujarati_ui.js
-```
-
-A separate real-device microphone test is still required. Automated tests cannot verify the user's microphone, browser runtime, accent-specific accuracy or Gujarati TTS availability.
-
-## API
-
-### Visit records
-- `GET /api/health`
-- `GET /api/visits?limit=20`
-- `POST /api/visits` — worker-confirmed demo record; required fields and manual danger-assessment status are validated.
-- `GET /api/visits/{visit_id}`
-
-### Workspace collections
-The following local demo collections are available through the same JSON API:
-- `GET /api/workspace/households`, `POST /api/workspace/households`, `DELETE /api/workspace/households/{id}`
-- `GET /api/workspace/followups`, `POST /api/workspace/followups`, `DELETE /api/workspace/followups/{id}`
-- `GET /api/workspace/drafts`, `POST /api/workspace/drafts`, `DELETE /api/workspace/drafts/{id}`
-- `GET /api/workspace/reviews`, `POST /api/workspace/reviews`, `DELETE /api/workspace/reviews/{id}`
-
-The workspace API is unauthenticated for a closed hackathon demonstration. **Do not expose it to the public internet or use it for real beneficiary information.** Browser localStorage is not encrypted. There is no production security, audit trail, retention policy, consent workflow or role-based access control.
-
-## Important safety and privacy rules
-
-- Use only the clearly fictional seeded/example households.
-- Do not store phone numbers, exact addresses, ABHA IDs, patient identifiers or real health details.
-- This is a documentation assistant, not a clinical decision-support tool.
-- ASR output and automatic field hints can be wrong. Worker review and explicit confirmation remain mandatory.
-- Danger signs are manually entered. A selected observation may create a human-review flag only; follow the current approved local referral pathway and inform qualified staff yourself.
-- Supervisor annotations are mock demo metadata, not a real supervisor sign-off.
-- The app does not submit an official form or transmit a referral.
-
-## Project structure
-
-```text
-app/main.py                  FastAPI + SQLite API
-static/index.html             Capture UI and workspace shell
-static/styles.css             Responsive visual system and feature styling
-static/app.js                 Voice capture, field suggestions, confirmation and visit records
-static/extractor.js           Deterministic Gujarati number, unit, age and household phrase hints
-static/features.js            Dashboard, households, follow-ups, drafts, glossary and supervisor demo
-static/asr-worker.js          Shruti Gujarati WebAssembly speech worker
-static/capture-worklet.js     Microphone audio capture
-static/service-worker.js      Versioned offline shell
- tests/                       API and speech-worker checks
-Dockerfile
-docker-compose.yml
-```
-
-## External references and dependencies
-
-The selected visit workflow is informed by the Government of India SSBSK Operational Guidelines 2026 and publicly available HBNC materials. The prototype is only a partial demonstration, not a certified reproduction of the full reporting form. See `docs/sources.md` and `THIRD_PARTY_NOTICES.md` for source context, licenses and model limitations.
-
-
-## Version 0.5.0 — Household selection and narration field hints
-
-- A household dropdown is available directly in the visit capture header.
-- Household profiles accept an optional Gujarati caregiver name/alias. If the narration mentions a caregiver name, the app attempts an exact alias match; it does not treat an unmatched spoken name as an identity.
-- A deterministic Gujarati number-and-unit parser can suggest common spoken quantities such as “એસી ફોરનહીટ” (80 °F), “દસ કિલો” (10,000 g), and ages such as “પાંચ વર્ષ”.
-- Extracted suggestions are shown with source/context hints and remain editable. Manual field edits are not overwritten by subsequent transcript edits.
-- Age above the newborn range triggers a visible warning to check the selected household and form. The app does not automatically change the visit type.
-- Danger signs remain manual-only.
-
-The parser is intentionally conservative and not a guarantee of perfect Gujarati transcription or medical interpretation. Every suggested value must be verified. Synthetic data only.
-
-For the new household picker and number/unit extraction examples, see `docs/household-and-extraction-guide.md`.
-#   B O L O - O N C E  
- 
+Automated tests and mocks do not replace end-to-end testing with the actual browser, WebAssembly runtime, physical microphone, Gujarati speakers, or target devices.
+Project structure
+BOLO-ONCE/
+├── app/
+│   └── main.py                  FastAPI API and SQLite persistence
+├── static/
+│   ├── index.html               Main visit workspace and UI shell
+│   ├── styles.css               Responsive UI styles
+│   ├── app.js                   Voice capture, visit fields and confirmation
+│   ├── extractor.js              Gujarati phrase/number/unit suggestions
+│   ├── features.js               Dashboard, households, follow-ups and drafts
+│   ├── gujarati-ui.js            Gujarati worker-facing interface strings
+│   ├── asr-worker.js             Shruti Gujarati speech worker
+│   ├── capture-worklet.js        Browser microphone audio capture
+│   └── service-worker.js         Versioned offline asset cache
+├── tests/                        Backend, extraction, UI and worker tests
+├── docs/                          Guides, sources and demo script
+├── Dockerfile
+├── docker-compose.yml
+├── requirements.txt
+├── .env.example
+├── THIRD_PARTY_NOTICES.md
+└── README.md
+Privacy, safety, and prototype limitations
+- Synthetic data only: use the fictional seeded profiles. Do not enter real patient or beneficiary names, phone numbers, exact addresses, ABHA IDs, or health records.
+- No production security: the demo workspace API has no authentication, role-based access control, audit trail, production retention policy, or consent workflow. Browser localStorage is not encrypted.
+- No official integration: this project does not connect to Shaishav, JANANI, TeCHO+, ABHA, or other government platforms.
+- No diagnosis or triage: Bolo-Once is a documentation prototype, not a clinical decision-support system.
+- Manual danger-sign review: danger signs are manually selected by the worker. Speech recognition must never silently select a danger-sign option or make a referral decision.
+- Human confirmation: every transcript and extracted field must be reviewed and confirmed by the worker before the record is saved.
+- Schedule validation: the Day 3, 7, 14, 21, 28, and 42 planner is illustrative. Verify the current schedule and form requirements against applicable official local guidance.
+- Not a certified form: the prototype demonstrates a selected subset of newborn home-visit documentation fields and is not a certified reproduction of a government reporting form.
+References and acknowledgements
+- Shruti Gujarati by Udgam Labs — https://github.com/udgamlabs/shruti · Model: https://huggingface.co/udgamlabs/shruti-gujarati. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for license and attribution information.
+- Government of India / National Health Mission, SSBSK Operational Guidelines (6 August 2026) — workflow reference only. Official PDF: https://www.nhm.gov.in/New-Update-2025-26/Guidelines/SSBSK/SSBSK_Operational%20Guidline_Final_06-08-2026.pdf.
+- Additional source notes and limitations are documented in [sources.md](docs/sources.md).
+License
+This project's original code is provided under the MIT License. See LICENSE. Third-party components and model assets remain subject to their respective licenses and notices.
+Bolo-Once — Speak once. Review carefully. Record responsibly.
