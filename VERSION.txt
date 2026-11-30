@@ -1,0 +1,2 @@
+Bolo-Once 0.6.1
+Complete Gujarati worker-facing interface, ten fictional demo households, and refreshed offline asset cache.

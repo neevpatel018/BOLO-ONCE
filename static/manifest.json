@@ -1,0 +1,11 @@
+{
+  "name": "Bolo-Once",
+  "short_name": "Bolo-Once",
+  "description": "ગુજરાતી અવાજ દ્વારા આશા કાર્યકરની મુલાકાતની નોંધ, પરિવારની માહિતી અને અનુસરણ સમયપત્રક માટેનું નમૂનાનું સાધન.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f7f3",
+  "theme_color": "#103e34",
+  "icons": []
+}

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html lang="gu">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#f4f7f3" name="theme-color"/>
+<meta content="બોલો-વન્સ એ આશા કાર્યકર માટે ગુજરાતી અવાજ આધારિત, ઉપકરણ પર ચાલતી અને સુધારી શકાય તેવી ઘર મુલાકાત નોંધણીની પ્રોટોટાઇપ એપ છે." name="description"/>
+<link href="/static/manifest.json?v=20261130-gujarati-v061" rel="manifest"/>
+<link href="data:," rel="icon"/>
+<link href="/static/styles.css?v=20261130-gujarati-v061" rel="stylesheet"/>
+<title>Bolo-Once — એક વાર બોલો, એક વાર નોંધો</title>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+<a aria-label="બોલો-વન્સનું મુખ્ય પાનું" class="brand" href="/">
+<span aria-hidden="true" class="brand-mark"><span></span><span></span><span></span></span>
+<span class="brand-copy"><strong>Bolo-Once</strong><small>એક વાર બોલો. એક વાર નોંધો.</small></span>
+</a>
+<div class="sidebar-label">તમારું કાર્યસ્થળ</div>
+<nav aria-label="મુખ્ય મેનુ" class="side-nav">
+<button class="nav-item active" data-view="capture" type="button"><span class="nav-icon">◉</span><span>મુલાકાત કાર્યસ્થળ</span></button>
+<button class="nav-item" data-view="records" type="button"><span class="nav-icon">▤</span><span>સાચવેલા રેકોર્ડ</span><span class="nav-count" id="nav-record-count">0</span></button>
+<button class="nav-item" data-view="about" type="button"><span class="nav-icon">ⓘ</span><span>આ પ્રયોગ વિશે</span></button>
+</nav>
+<div class="sidebar-bottom">
+<div class="privacy-card">
+<div class="privacy-card-top"><span class="privacy-icon">⌁</span><span class="privacy-mini-label">આ ઉપકરણ પર અવાજ પ્રક્રિયા</span></div>
+<strong>તમારો અવાજ આ ઉપકરણમાં જ રહે છે.</strong>
+<p>અવાજની પ્રક્રિયા આ બ્રાઉઝરમાં જ થાય છે. ખાતરી કરેલો નમૂના રેકોર્ડ માત્ર આ ઉપકરણની સ્થાનિક સિસ્ટમમાં મોકલાય છે.</p>
+<span class="privacy-state"><i></i> સ્થાનિક પ્રક્રિયા</span>
+</div>
+<div class="worker-profile">
+<div class="avatar">AS</div>
+<div class="profile-copy"><strong>નમૂના આશા કાર્યકર</strong><small>તાલીમ કાર્યસ્થળ</small></div>
+<span class="profile-dots">•••</span>
+</div>
+</div>
+</aside>
+<main class="main-area">
+<header class="topbar">
+<div class="breadcrumbs"><span>કાર્યસ્થળ</span><b>/</b><strong id="breadcrumb-current">મુલાકાત કાર્યસ્થળ</strong></div>
+<div class="topbar-right">
+<span class="status-pill" id="connection-pill"><i></i><span>જોડાણ તપાસી રહ્યા છીએ</span></span>
+<span class="date-label" id="today-label"></span>
+</div>
+</header>
+<section class="view active" id="view-capture">
+<div class="page-heading hero-heading">
+<div class="hero-copy">
+<p class="eyebrow"><span class="eyebrow-dot"></span> ગુજરાતી પ્રથમ · આશા કાર્યકરની ઘર મુલાકાત</p>
+<h1>ઓછું લખવાનું.<br/><span>સંભાળ માટે વધુ સમય.</span></h1>
+<p class="subheading">ગુજરાતીમાં સ્વાભાવિક રીતે બોલો. મુલાકાતની નોંધનો મુસદ્દો મેળવો અને સાચવતાં પહેલાં દરેક વિગત તપાસો.</p>
+</div>
+<div class="hero-controls">
+<div class="language-select-wrap">
+<label for="language-select">અવાજની ભાષા</label>
+<select id="language-select"><option selected="" value="gu">ગુજરાતી</option></select>
+</div>
+<div class="hero-note"><span class="hero-note-icon">✦</span><span>બોલેલા શબ્દોનું લખાણમાં રૂપાંતર થાય છે; આપમેળે અનુવાદ થતો નથી.</span></div>
+</div>
+</div>
+<div class="alert-banner" id="demo-notice">
+<span class="alert-symbol">!</span>
+<div><strong>નમૂના કાર્યસ્થળ · માત્ર કલ્પિત પરિવારની માહિતી</strong><p>માત્ર કલ્પિત નમૂના પરિવારની માહિતી વાપરો. સાચા દર્દી કે લાભાર્થીની વિગતો દાખલ કરશો નહીં.</p></div>
+<button aria-label="સૂચના બંધ કરો" class="quiet-close" id="dismiss-demo" type="button">×</button>
+</div>
+<div class="workspace-grid">
+<div class="primary-column">
+<section class="panel visit-panel">
+<div class="panel-topline">
+<div><span class="step-kicker">01 <span>—</span> મુલાકાતની વિગતો</span><h2>ઘર મુલાકાતનો રેકોર્ડ શરૂ કરો</h2></div>
+<span class="form-chip">SSBSK · નવજાત શિશુ ફોર્મ 3</span>
+</div>
+<div class="beneficiary-card">
+<div class="beneficiary-avatar">ક</div>
+<div class="beneficiary-info">
+<span class="small-label">પસંદ કરેલ લાભાર્થી · કલ્પિત નમૂના માહિતી</span>
+<strong>કાવ્યા પટેલ <span class="verified-dot">✓</span></strong>
+<p>માતા: રેખાબેન પટેલ <span>·</span> નમૂના ઓળખ: BO-DEMO-2048</p>
+<div class="beneficiary-tags"><span>નવજાત શિશુ · 14 દિવસ</span><span>સાણંદ વિસ્તાર · નમૂના ગામ ૧</span></div>
+</div>
+<div class="beneficiary-picker">
+<label for="household-select">કયા પરિવારમાં મુલાકાત છે?</label>
+<select aria-label="આ મુલાકાત માટે પરિવાર પસંદ કરો" id="household-select"><option value="">પરિવારની માહિતી લોડ થઈ રહી છે…</option></select>
+<div class="beneficiary-picker-actions"><button class="change-beneficiary" id="change-beneficiary" type="button">પરિવારોની યાદી જુઓ ↗</button><button class="change-beneficiary add-household-quick" id="add-household-quick" type="button">＋ નવું ઘર ઉમેરો</button></div>
+</div>
+</div>
+<div class="visit-meta-row">
+<div><label for="visit-date">મુલાકાતની તારીખ</label><input id="visit-date" type="date"/></div>
+<div><label for="visit-type">મુલાકાતનો દિવસ *</label><select id="visit-type" required="">
+<option disabled="" selected="" value="">બાળકના જન્મ પછીનો દિવસ પસંદ કરો</option>
+<option data-visit-day="3" value="Newborn home visit · Day 3">દિવસ 3 · પ્રથમ મુલાકાત</option>
+<option data-visit-day="7" value="Newborn home visit · Day 7">દિવસ 7</option>
+<option data-visit-day="14" value="Newborn home visit · Day 14">દિવસ 14</option>
+<option data-visit-day="21" value="Newborn home visit · Day 21">દિવસ 21</option>
+<option data-visit-day="28" value="Newborn home visit · Day 28">દિવસ 28</option>
+<option data-visit-day="42" value="Newborn home visit · Day 42">દિવસ 42</option>
+</select><small class="field-help-gu">મુલાકાત કયા દિવસે છે તે અહીં પસંદ કરો. નમૂના સમયપત્રક સ્થાનિક મંજૂર માર્ગદર્શન મુજબ ચકાસો.</small></div>
+</div>
+<div class="section-divider"></div>
+<div class="voice-intro">
+<div><span class="step-kicker">02 <span>—</span> અવાજ દ્વારા માહિતી</span><h3>મુલાકાત વિશે જણાવો</h3><p>તમે શું જોયું, શું માપ્યું અને પરિવાર સાથે શું વાત કરી તે જણાવો. દરેક વિગત વચ્ચે થોડી વાર રોકાઈને બોલો.</p></div>
+<span class="voice-language">ગુજરાતી</span>
+</div>
+<div class="voice-card" id="voice-card">
+<div class="voice-card-top">
+<div aria-hidden="true" class="sound-orb" id="sound-orb"><span></span><span></span><span></span><span></span><span></span></div>
+<div class="voice-copy"><strong id="voice-title">તમારો અવાજ જ ફોર્મમાં માહિતી ભરે છે</strong><p id="voice-description">ગુજરાતી અવાજ ઓળખવાનું મોડેલ પ્રથમ વખત લોડ કરો. ત્યારબાદ મુલાકાતની ટૂંકી માહિતી રેકોર્ડ કરો.</p></div>
+<span class="engine-status" id="engine-status"><i></i> અવાજ ઓળખવાનું સાધન હજી શરૂ થયું નથી</span>
+</div>
+<div class="voice-actions">
+<button class="button button-primary" id="load-model" type="button"><span class="button-icon">⌁</span> ગુજરાતી અવાજ શરૂ કરો <span class="button-small">પ્રથમ વખત આશરે 30 MB</span></button>
+<button class="button button-record" disabled="" id="record-button" type="button"><span class="record-dot"></span><span id="record-label">રેકોર્ડિંગ શરૂ કરો</span></button>
+</div>
+<div class="download-progress" hidden="" id="download-progress"><div class="progress-track"><span id="progress-fill"></span></div><span id="progress-label">આ ઉપકરણ પર અવાજ તૈયાર થઈ રહ્યો છે…</span></div>
+<div class="voice-footnote"><span>◉ અવાજ આ ઉપકરણમાં જ રહે છે</span><span>⌁ પ્રથમ ડાઉનલોડ પછી મોડેલ અહીં સચવાય છે</span><span>◷ નામ અને આંકડા તપાસો</span></div>
+<details class="speech-debug" hidden="" id="speech-debug"><summary>અવાજ ઓળખવાની ખામીની વિગતો</summary><pre id="speech-debug-message"></pre></details>
+</div>
+<div class="transcript-section" hidden="" id="transcript-section">
+<div class="transcript-head"><div><span class="small-label">ગુજરાતી અવાજનું લખાણમાં રૂપાંતર</span><strong>શું સાંભળ્યું તે તપાસો</strong></div><span class="transcript-state" id="transcript-state">આગળ વધતાં પહેલાં તપાસો</span></div>
+<textarea aria-label="ગુજરાતી અવાજનું લખાણ અહીં સુધારો" id="transcript" lang="gu" rows="5"></textarea>
+<div class="transcript-actions"><span>અવાજ ઓળખવામાં ભૂલ થઈ શકે છે. આ લખાણ વાપરતાં પહેલાં સુધારી લો.</span><button class="text-button" id="clear-transcript" type="button">લખાણ સાફ કરીને ફરી શરૂ કરો ↺</button></div>
+</div>
+<div class="field-extraction" hidden="" id="field-extraction">
+<div class="extraction-heading"><div><span class="step-kicker">03 <span>—</span> માહિતીનો મુસદ્દો</span><h3>મુલાકાતની વિગતો તપાસો</h3><p>બોલેલી માહિતી પરથી સૂચવેલા જવાબો હજી ચકાસેલા નથી. તમારી નોંધ અને લાગુ પડતા સત્તાવાર ફોર્મ સાથે દરેક જવાબ તપાસો.</p></div><div class="extraction-actions"><span class="review-badge">તમારી તપાસ જરૂરી છે</span><button class="text-button" id="ask-missing-button" type="button">બાકી માહિતી પૂછો ↗</button></div></div>
+<div aria-live="polite" class="extraction-summary" hidden="" id="extraction-summary"></div>
+<div class="spoken-age-warning" hidden="" id="spoken-age-warning" role="alert"></div>
+<div class="followup-prompt" hidden="" id="followup-prompt"></div>
+<div class="field-grid">
+<div class="form-field"><label for="child-age-reported">બોલ્યા મુજબ બાળકની ઉંમર</label><input id="child-age-reported" maxlength="40" placeholder="દા.ત. 14 દિવસ અથવા 5 વર્ષ" type="text"/></div>
+<div class="form-field"><label for="child-available">મુલાકાત વખતે બાળક હાજર હતું?</label><select id="child-available"><option value="not_recorded">નોંધાયેલ નથી</option><option value="yes">હા</option><option value="no">ના</option></select></div>
+<div class="form-field"><label for="temperature">તાપમાન (°F)</label><div class="input-suffix"><input id="temperature" inputmode="decimal" max="110" min="80" placeholder="દા.ત. 98.6" step="0.1" type="number"/><span>°F</span></div></div>
+<div class="form-field"><label for="weight">વજન (ગ્રામમાં)</label><div class="input-suffix"><input id="weight" inputmode="numeric" max="10000" min="300" placeholder="દા.ત. 2700" type="number"/><span>g</span></div></div>
+<div class="form-field"><label for="breastfed">માત્ર માતાનું દૂધ આપવામાં આવે છે?</label><select id="breastfed"><option value="not_recorded">નોંધાયેલ નથી</option><option value="yes">હા</option><option value="no">ના</option></select></div>
+<div class="form-field"><label for="feed-2h">દર 2 કલાકે દૂધ પીવડાવાય છે?</label><select id="feed-2h"><option value="not_recorded">નોંધાયેલ નથી</option><option value="yes">હા</option><option value="no">ના</option></select></div>
+<div class="form-field"><label for="feed-night">રાત્રે દૂધ પીવડાવાય છે?</label><select id="feed-night"><option value="not_recorded">નોંધાયેલ નથી</option><option value="yes">હા</option><option value="no">ના</option></select></div>
+<div class="form-field"><label for="urine">દિવસમાં 6–8 વખત પેશાબ થાય છે?</label><select id="urine"><option value="not_recorded">નોંધાયેલ નથી</option><option value="yes">હા</option><option value="no">ના</option></select></div>
+<div class="form-field"><label for="weight-gain">વજન વધ્યું હોવાનું જણાવાયું?</label><select id="weight-gain"><option value="not_recorded">નોંધાયેલ નથી</option><option value="yes">હા</option><option value="no">ના</option></select></div>
+</div>
+<div class="check-section danger-section">
+<div class="check-heading"><div><strong>જોખમી લક્ષણો જણાવ્યાં અથવા જોવા મળ્યાં</strong><p>અવાજ ઓળખવાની સુવિધા જોખમી લક્ષણો પસંદ કરતી નથી. જાતે તપાસીને યોગ્ય વિકલ્પ પસંદ કરો.</p></div><span class="check-count" id="danger-count">0 પસંદ કરેલ</span></div>
+<div class="form-field danger-status-field"><label for="danger-status">તપાસની સ્થિતિ</label><select id="danger-status"><option value="not_assessed">તપાસ કરી નથી / નોંધાયેલ નથી</option><option value="none">કોઈ જોખમી લક્ષણ જોવા મળ્યું નથી</option><option value="observed">એક અથવા વધુ લક્ષણ જોવા મળ્યાં / જણાવ્યાં</option></select></div>
+<div class="check-grid" id="danger-options">
+<label><input type="checkbox" value="Not able to feed"/><span>બાળક દૂધ પી શકતું નથી</span></label>
+<label><input type="checkbox" value="Difficulty in breathing"/><span>શ્વાસ લેવામાં તકલીફ</span></label>
+<label><input type="checkbox" value="Fast breathing (&gt;60/min)"/><span>ઝડપી શ્વાસ (&gt;60 પ્રતિ મિનિટ)</span></label>
+<label><input type="checkbox" value="Convulsion"/><span>આંચકી આવવી</span></label>
+<label><input type="checkbox" value="Severe chest indrawing"/><span>છાતી અંદર ખેંચાવવી</span></label>
+<label><input type="checkbox" value="Yellow discolouration of palms/feet"/><span>હથેળી / પગના તળિયા પીળા પડવા</span></label>
+<label><input type="checkbox" value="Blood in stool"/><span>મળમાં લોહી</span></label>
+<label><input type="checkbox" value="Axillary temperature &gt;=37.5°C (feels hot)"/><span>બગલનું તાપમાન 37.5°C કે વધુ (શરીર ગરમ લાગે)</span></label>
+<label><input type="checkbox" value="Axillary temperature &lt;36°C (feels cold)"/><span>બગલનું તાપમાન 36°Cથી ઓછું (શરીર ઠંડું લાગે)</span></label>
+<label><input type="checkbox" value="Movement only on stimulation / no movement"/><span>માત્ર સ્પર્શ કરતાં હલનચલન / હલનચલન નહીં</span></label>
+</div>
+<div class="referral-alert" hidden="" id="referral-alert"><span>!</span><div><strong>આરોગ્ય નિષ્ણાતની તપાસ જરૂરી</strong><p>જોખમી લક્ષણ નોંધાયું છે. મંજૂર SSBSK માર્ગદર્શન મુજબ યોગ્ય ANM / CHO / તબીબી અધિકારીને જાણ કરો. Bolo-Once રોગનું નિદાન કે સારવારની સલાહ આપતું નથી.</p></div></div>
+</div>
+<div class="check-section counselling-section">
+<div class="check-heading"><div><strong>આપેલું માર્ગદર્શન / સહાય</strong><p>જે બાબત ખરેખર સમજાવી કે બતાવી હોય તે જ પસંદ કરો.</p></div></div>
+<div class="check-grid counselling-grid" id="counselling-options">
+<label><input type="checkbox" value="Exclusive breastfeeding"/><span>માત્ર માતાનું દૂધ</span></label>
+<label><input type="checkbox" value="Feeding cues"/><span>બાળકને ભૂખ લાગવાના સંકેતો</span></label>
+<label><input type="checkbox" value="Hand washing"/><span>હાથ ધોવાની રીત</span></label>
+<label><input type="checkbox" value="Kangaroo mother care"/><span>કાંગારૂ માતા સંભાળ</span></label>
+<label><input type="checkbox" value="Newborn wrapping / warmth"/><span>નવજાતને યોગ્ય રીતે લપેટવું / ગરમ રાખવું</span></label>
+<label><input type="checkbox" value="Follow-up visit schedule"/><span>આગામી મુલાકાતનું સમયપત્રક</span></label>
+</div>
+</div>
+<div class="confirmation-panel">
+<div class="confirmation-icon">✓</div>
+<div class="confirmation-copy"><strong>છેલ્લી વાર વિગતો તપાસો</strong><p>બધી વિગતો ફરી સાંભળો અથવા વાંચો. ભૂલ હોય તો સુધારો અને ત્યારબાદ જ સાચવવાની ખાતરી આપો.</p><button class="text-button" id="readback-button" type="button">▶ સારાંશ અવાજમાં સાંભળો</button><span class="tts-note" id="tts-note">ગુજરાતી અવાજમાં વાંચવાની સુવિધા આ ઉપકરણમાં ગુજરાતી અવાજ ઉપલબ્ધ હોય તેના પર આધારિત છે.</span></div>
+<div class="confirmation-actions"><button class="button button-primary" id="save-record" type="button">ખાતરી કરીને રેકોર્ડ સાચવો</button><span>આશા કાર્યકરની ખાતરી જરૂરી છે</span></div>
+</div>
+</div>
+</section>
+</div>
+<aside class="right-column">
+<section class="panel side-panel next-visit-card">
+<div class="side-panel-heading"><span class="side-icon calendar-icon">▦</span><span class="small-label">મુલાકાતનો ટૂંકો સાર</span></div>
+<h3>નવજાત શિશુની ઘર મુલાકાત</h3>
+<p>સ્વસ્થ નવજાત શિશુ · 0–2 મહિના</p>
+<div class="visit-schedule"><span>પસંદ કરેલી મુલાકાત</span><strong>દિવસ 14</strong></div>
+<div class="schedule-line"><span class="schedule-complete"></span><span></span><span></span><span></span></div>
+<div class="schedule-labels"><span>દિવસ 3</span><span>દિવસ 7</span><span>દિવસ 14</span><span>દિવસ 42</span></div>
+<div class="side-note">કલ્પિત નમૂના લાભાર્થી માટેનું ઉદાહરણ સમયપત્રક.</div>
+</section>
+<section class="panel side-panel workflow-card">
+<div class="side-panel-heading"><span class="side-icon shield-icon">◈</span><span class="small-label">સુરક્ષા માટેની વ્યવસ્થા</span></div>
+<div class="safeguard-row"><span class="safeguard-check">✓</span><div><strong>કાર્યકરની ખાતરી</strong><p>પૂછ્યા વગર રેકોર્ડ મોકલાતો નથી</p></div></div>
+<div class="safeguard-row"><span class="safeguard-check">✓</span><div><strong>લખાણમાં સુધારો કરી શકાય છે</strong><p>ઓળખાયેલી ભૂલ સુધારી શકાય છે</p></div></div>
+<div class="safeguard-row"><span class="safeguard-check">✓</span><div><strong>જોખમી લક્ષણોની જાતે તપાસ</strong><p>જોખમી લક્ષણ અંગે આપમેળે નિર્ણય થતો નથી</p></div></div>
+<div class="safeguard-row"><span class="safeguard-check">✓</span><div><strong>રોગનું નિદાન કરતું નથી</strong><p>માત્ર નોંધણી; તબીબી સલાહ નહીં</p></div></div>
+</section>
+<section class="help-card">
+<div class="help-icon">?</div><div><strong>આ નમૂનાની મર્યાદાઓ</strong><p>આ સત્તાવાર સરકારી એપ નથી. તે શૈશવ, જનની અથવા લાયક આરોગ્ય કર્મચારીનું સ્થાન લેતી નથી.</p><button class="text-button" id="show-sources" type="button">ઉત્પાદન વિશેની માહિતી વાંચો ↗</button></div>
+</section>
+</aside>
+</div>
+<footer class="page-footer"><span>બોલો-વન્સ · પ્રોટોટાઇપ 0.6.1</span><span>ગુજરાતી અવાજ દ્વારા નોંધણી · માત્ર કલ્પિત નમૂના માહિતી</span></footer>
+</section>
+<section class="view" id="view-records">
+<div class="page-heading compact-heading"><div><p class="eyebrow">તમારું કાર્યસ્થળ <span>•</span> સ્થાનિક નમૂના માહિતી</p><h1>સાચવેલા મુલાકાત રેકોર્ડ</h1><p class="subheading">ખાતરી કરેલા નમૂના રેકોર્ડ. અહીં વાસ્તવિક લાભાર્થીની માહિતી સાચવશો નહીં.</p></div><button class="button button-primary" id="new-record-from-list" type="button">＋ નવી મુલાકાત નોંધો</button></div>
+<div class="panel records-panel"><div class="records-header"><div><span class="small-label">તાજેતરના રેકોર્ડ</span><h2>મુલાકાતનો ઇતિહાસ</h2></div><span class="form-chip" id="records-total">0 રેકોર્ડ</span></div><div class="records-list" id="records-list"><div class="empty-state"><span>▤</span><strong>હજુ કોઈ રેકોર્ડ સાચવ્યો નથી</strong><p>ઘર મુલાકાતની નોંધ પૂર્ણ કરીને ખાતરી આપશો પછી તે અહીં દેખાશે.</p></div></div></div>
+</section>
+<section class="view" id="view-about">
+<div class="page-heading compact-heading"><div><p class="eyebrow">ઉત્પાદન વિશેની માહિતી</p><h1>બોલો-વન્સ શું કરે છે</h1><p class="subheading">ગુજરાતી અવાજ દ્વારા નોંધણી કરવાની પ્રયોગાત્મક સુવિધા.</p></div></div>
+<div class="about-grid">
+<div class="panel about-panel"><span class="step-kicker">મુખ્ય વિચાર</span><h2>એક વાર બોલો. ગોઠવેલી નોંધ મેળવો.</h2><p>બોલો-વન્સમાં આશા કાર્યકર ગુજરાતી ભાષામાં નવજાત શિશુની ઘર મુલાકાતની માહિતી બોલે છે. એપ તેમાંથી સુધારી શકાય એવો મુસદ્દો બનાવે છે, બાકી માહિતી પૂછે છે અને મહત્વની વિગતો ફરી વાંચીને ખાતરી લે છે.</p><div class="about-stat"><strong>ગુજરાતી પ્રથમ</strong><span>પ્રથમ ડાઉનલોડ પછી આ ઉપકરણ પર અવાજનું લખાણમાં રૂપાંતર</span></div><div class="about-stat"><strong>ઑફલાઇન ઉપયોગને ધ્યાનમાં રાખીને</strong><span>સચવાયેલું મોડેલ અને બ્રાઉઝરમાં રાખેલા મુસદ્દા</span></div><div class="about-stat"><strong>માનવી દ્વારા ચકાસાયેલ</strong><span>દરેક સાચવેલો રેકોર્ડ આશા કાર્યકર તપાસે અને ખાતરી આપે</span></div></div>
+<div class="panel about-panel"><span class="step-kicker">સ્પષ્ટ મર્યાદાઓ</span><h2>આ નમૂનો શું નથી</h2><ul class="boundary-list"><li>આ સંપૂર્ણ ચોકસાઈવાળી અવાજ ઓળખ અથવા અનુવાદ સેવા નથી.</li><li>આ રોગનું નિદાન કે સારવારની ભલામણ કરતી વ્યવસ્થા નથી.</li><li>આ સત્તાવાર સરકારી એપ કે સરકારી સિસ્ટમ સાથેનું જોડાણ નથી.</li><li>વાસ્તવિક દર્દીની માહિતી કે તબીબી ઉપયોગ માટે મંજૂર નથી.</li><li>ઘર મુલાકાત કાર્ડ અથવા ફરજિયાત સરકારી નોંધણીનું સ્થાન લેતું નથી.</li></ul><div class="source-box"><strong>કાર્યપ્રવાહનો આધાર</strong><p>SSBSK કામગીરી માર્ગદર્શિકા 2026, પરિશિષ્ટ 3: શૈશવ એપમાં નોંધણીનું માળખું, વિભાગ 1 (આશાની ઘર મુલાકાત), નવજાત શિશુ ફોર્મ 3 સહિત.</p><a href="https://www.nhm.gov.in/New-Update-2025-26/Guidelines/SSBSK/SSBSK_Operational%20Guidline_Final_06-08-2026.pdf" rel="noreferrer" target="_blank">સત્તાવાર માર્ગદર્શિકા ખોલો ↗</a></div></div>
+</div>
+</section>
+</main>
+</div>
+<div aria-live="polite" class="toast" id="toast" role="status"></div>
+<div class="modal-backdrop" hidden="" id="saved-modal"><div aria-labelledby="saved-title" aria-modal="true" class="success-modal" role="dialog"><div class="success-icon">✓</div><span class="small-label">રેકોર્ડ સાચવાયો</span><h2 id="saved-title">મુલાકાતના રેકોર્ડની ખાતરી થઈ</h2><p id="saved-message">તમારો ખાતરી કરેલો મુસદ્દો સાચવાયો છે.</p><div class="saved-reference" id="saved-reference">BOLO-000000</div><p class="modal-disclaimer">આ આંતરિક નમૂનાનો રેકોર્ડ છે; સરકારી આરોગ્ય વ્યવસ્થામાં મોકલેલી નોંધ નથી.</p><div class="modal-actions"><button class="button button-secondary" id="view-saved-records" type="button">સાચવેલા રેકોર્ડ જુઓ</button><button class="button button-primary" id="close-saved-modal" type="button">પૂર્ણ</button></div></div></div>
+<script src="/static/extractor.js?v=20261130-gujarati-v061"></script>
+<script src="/static/app.js?v=20261130-gujarati-v061"></script>
+<script src="/static/features.js?v=20261130-gujarati-v061"></script>
+<script src="/static/gujarati-ui.js?v=20261130-gujarati-v061"></script>
+</body>
+</html>

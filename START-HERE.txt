@@ -1,0 +1,63 @@
+BOLO-ONCE VERSION 0.6.1 — START HERE
+==================================
+
+This ZIP includes the original visit capture plus the added workspace features:
+- Today's dashboard
+- Household directory and household visit history
+- Illustrative day 3 / 7 / 14 / 21 / 28 / 42 follow-up planner
+- Gujarati guided prompts, editable speech transcript and spoken number/unit extraction
+- Household picker on the visit form, Gujarati caregiver aliases and spoken household name matching
+- Save/resume drafts and fictional practice mode
+- Gujarati health glossary
+- Printable synthetic visit reports
+- Demo supervisor review annotations
+- Gujarati translations across the worker-facing interface
+- Ten fictional Gujarati demo profiles
+- Required visit-day selection: day 3, 7, 14, 21, 28 or 42
+- Local-first storage and sync retry when online
+
+IMPORTANT: This is a Python/FastAPI + static HTML/CSS/JavaScript project. It has no package.json. Do not run npm install or npm start.
+
+1) Extract this ZIP into a folder such as:
+   D:\Bolo-Once-v0.6.1
+
+2) Open PowerShell and change into the extracted project directory. Depending on the extraction options, it should be:
+   D:\Bolo-Once-v0.6.1\bolo-once
+
+3) Verify that Docker Compose can see the configuration:
+   Test-Path .\docker-compose.yml
+   Expected: True
+
+4) Start the application:
+   docker compose up --build --force-recreate
+
+5) Open in Chrome or Edge:
+   http://localhost:8000
+
+6) Press Ctrl + Shift + R. The service-worker shell cache is version v9.
+
+7) For voice capture, click Enable Gujarati voice, allow microphone access, wait for Ready · on device, record a short sample and stop.
+
+LOCAL CHECKS:
+   python -m pip install -r requirements.txt
+   python -m unittest discover -s tests -v
+   node --check static/extractor.js
+   node --check static/app.js
+   node --check static/features.js
+   node --check static/gujarati-ui.js
+   node --check static/asr-worker.js
+   node --check static/service-worker.js
+   node tests/test_speech_worker_harness.js
+   node tests/test_gujarati_ui.js
+
+SPEECH LIMITATION:
+Bolo-Once provides Gujarati speech-to-text, not guaranteed-perfect translation. Accents, background noise, names, numbers, units and negation can be misrecognised. Edit the transcript and verify every field. Gujarati read-aloud depends on an installed browser voice.
+
+SAFETY:
+Use synthetic demo data only. Do not enter real patient or beneficiary details. This prototype is not an official government app, is not connected to Shaishav/JANANI/TeCHO+ or any government database, does not diagnose, recommend treatment or transmit referrals. The supervisor feature is a mock workflow without authentication or role-based security.
+
+HOUSEHOLD SELECTOR + GUJARATI SPOKEN-NUMBER EXTRACTION
+See docs/household-and-extraction-guide.md.
+
+DEMO PROFILES
+The household picker is preloaded with ten clearly fictional Gujarati training profiles. Choose a profile before starting a practice visit.

@@ -1,0 +1,14 @@
+services:
+  bolo-once:
+    build: .
+    container_name: bolo-once
+    ports:
+      - "8000:8000"
+    environment:
+      BOLO_DB_PATH: /app/data/bolo_once.sqlite3
+    volumes:
+      - bolo_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  bolo_data:
